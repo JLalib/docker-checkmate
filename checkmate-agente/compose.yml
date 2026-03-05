@@ -1,0 +1,12 @@
+services:
+  capture:
+    image: ghcr.io/bluewave-labs/capture:latest
+    container_name: checkmate-agent
+    restart: unless-stopped
+    ports:
+      - "59232:59232"
+    volumes:
+      - /etc/os-release:/etc/os-release:ro
+    environment:
+      - API_SECRET=test
+      - GIN_MODE=release
